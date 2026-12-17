@@ -183,7 +183,7 @@ function enrichPages(pages) {
       // Role and image are already published in equip.html / es/equipo.html.
       aesthetics.professional = {
         name: 'Dra. Isabel Sierra',
-        role: es ? 'Médica odontóloga · Endodoncia y estética' : 'Metgessa odontòloga · Endodòncia i estètica',
+        role: es ? 'Médica odontóloga · Ortodoncia, endodoncia y estética' : 'Metgessa odontòloga · Ortodòncia, endodòncia i estètica',
         href: `${team}#isabel-sierra`,
         image: '/assets/img/equip/isabel-sierra-20261026.webp', imageWidth: 900, imageHeight: 1080,
       };
