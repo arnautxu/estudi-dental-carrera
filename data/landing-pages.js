@@ -1221,4 +1221,5 @@ require('./lleida-contextual-links').linkLocalPages(pages);
 require('./seo-priorities').applyServicePriorities(pages);
 require('./seo-gsc-2026-11').applyGscNovember(pages);
 require('./seo-gsc-2026-11').applyGscNovember15(pages);
+require('./seo-gsc-2026-12').applyGscDecember(pages);
 module.exports = { pages };
