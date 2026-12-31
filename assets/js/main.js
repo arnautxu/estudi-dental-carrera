@@ -143,7 +143,9 @@ const emObserver = new IntersectionObserver(
   }),
   { threshold: 0.2, rootMargin: '0px 0px -40px 0px' }
 );
-document.querySelectorAll('h2:has(em)').forEach(el => emObserver.observe(el));
+document.querySelectorAll('h2').forEach(el => {
+  if (el.querySelector('em')) emObserver.observe(el);
+});
 
 /* ---------- SMOOTH ANCHOR SCROLL ---------- */
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -530,14 +532,20 @@ console.log(
   const T = I18N[LANG] || I18N.ca;
 
   const listeners = new Set();
+  // Browsers can allow reading storage while blocking writes. The most
+  // recent decision still applies to this document, including a revocation.
+  let volatilePrefs = null;
 
   function read() {
+    if (volatilePrefs) return { ...volatilePrefs };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       const p = JSON.parse(raw);
       if (!p || typeof p !== 'object') return null;
-      return Object.assign({}, DEFAULT, p, { necessary: true, campaigns: p.campaigns === true });
+      return Object.assign({}, DEFAULT, p, {
+        necessary: true, analytics: p.analytics === true, campaigns: p.campaigns === true
+      });
     } catch (_) { return null; }
   }
 
@@ -556,7 +564,12 @@ console.log(
       necessary: true,
       ts: new Date().toISOString()
     });
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch (_) {}
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      volatilePrefs = null;
+    } catch (_) {
+      volatilePrefs = { ...next };
+    }
     listeners.forEach(fn => { try { fn(next); } catch (_) {} });
     applyMapGate(next);
     applyUmami(next);
@@ -656,15 +669,46 @@ console.log(
   /* ---- Google tag consent updates ----
      The Google tag loads in <head> with denied defaults. Cookie choices
      update analytics and campaign permissions without reloading it. */
+  let pageViewSent = false;
+  function analyticsPage(campaigns) {
+    // Keep acquisition tags, never raw search parameters, form data or hashes.
+    const url = new URL(window.location.href);
+    const clean = new URL(url.origin + url.pathname);
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_id']) {
+      const value = url.searchParams.get(key);
+      if (value && /^[a-z0-9_-]{1,80}$/i.test(value)) clean.searchParams.set(key, value);
+    }
+    if (campaigns) {
+      for (const key of ['gclid', 'gbraid', 'wbraid']) {
+        const value = url.searchParams.get(key);
+        if (value && /^[a-z0-9_-]{1,256}$/i.test(value)) clean.searchParams.set(key, value);
+      }
+    }
+    let referrer = '';
+    try {
+      if (document.referrer) referrer = new URL(document.referrer).origin + '/';
+    } catch (_) {}
+    return { page_location: clean.href, page_referrer: referrer };
+  }
   function applyAnalytics(prefs) {
     if (typeof window.gtag === 'function') {
       const campaigns = prefs && prefs.campaigns === true ? 'granted' : 'denied';
+      const production = window.GA4_ID && window.location.hostname === 'www.estudidentalcarrera.com';
+      if (production) window.gtag('set', analyticsPage(campaigns === 'granted'));
       window.gtag('consent', 'update', {
         analytics_storage: prefs && prefs.analytics === true ? 'granted' : 'denied',
         ad_storage: campaigns,
         ad_user_data: campaigns,
         ad_personalization: 'denied'
       });
+      // The head disables the implicit view. Queue one after a saved opt-in
+      // or after the first grant on this document, never on a preference edit.
+      if (production && prefs?.analytics === true && !pageViewSent) {
+        window.gtag('event', 'page_view', {
+          send_to: window.GA4_ID, page_title: document.title
+        });
+        pageViewSent = true;
+      }
     }
   }
 
@@ -681,7 +725,7 @@ console.log(
       <p class="cookie-banner__text">${T.bannerText}</p>
       <div class="cookie-banner__actions">
         <button type="button" class="cc-btn cc-btn--link" data-consent-action="prefs">${T.prefs}</button>
-        <button type="button" class="cc-btn cc-btn--ghost" data-consent-action="reject">${T.reject}</button>
+        <button type="button" class="cc-btn cc-btn--primary" data-consent-action="reject">${T.reject}</button>
         <button type="button" class="cc-btn cc-btn--primary" data-consent-action="accept">${T.accept}</button>
       </div>`;
     document.body.appendChild(el);
@@ -894,7 +938,7 @@ window.track = function track(name, params) {
   } catch (_) {}
   // One provider being blocked must not drop events for the other provider.
   try {
-    if (consent && consent.analytics && typeof window.gtag === 'function') {
+    if (consent && consent.analytics === true && typeof window.gtag === 'function') {
       window.gtag('event', name, details);
     }
   } catch (_) {}

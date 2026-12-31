@@ -30,6 +30,7 @@
   position:relative;
   min-height:620px;
   display:grid;
+  grid-template-columns:minmax(0,1fr);
   align-items:end;
   overflow:hidden;
   background:var(--ink);
@@ -43,7 +44,8 @@
 .landing-breadcrumb { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; margin-bottom:1.35rem; font-size:.76rem; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.78); }
 .landing-breadcrumb a { color:inherit; }
 .landing-hero .label { color:var(--beix-light); }
-.landing-hero h1 { margin:.8rem 0 1.25rem; font-family:var(--font-display); font-weight:400; font-size:clamp(3rem,7vw,6rem); line-height:1.02; text-wrap:balance; }
+.landing-hero h1 { margin:.8rem 0 1.25rem; font-family:var(--font-display); font-weight:400; font-size:clamp(min(10.5vw,3rem),7vw,6rem); line-height:1.02; text-wrap:balance; }
+.landing-page :is(h1,h2,h3) { overflow-wrap:anywhere; hyphens:auto; }
 .landing-hero__lead { max-width:760px; font-size:clamp(1.05rem,2vw,1.3rem); line-height:1.65; color:rgba(255,255,255,.9); }
 .landing-hero__actions { display:flex; flex-wrap:wrap; gap:.9rem; margin-top:2rem; }
 .landing-clinic-alternative { display:inline-flex; align-items:center; min-height:44px; padding:.4rem 0; color:var(--ink); font-size:1rem; text-decoration:underline; text-underline-offset:4px; }
@@ -96,7 +98,12 @@
 .landing-section--alt { background:var(--white); }
 .landing-section[id] { scroll-margin-top:100px; }
 .landing-section__grid { display:grid; grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); gap:clamp(2.5rem,7vw,7rem); }
-.landing-section__title { position:sticky; top:110px; align-self:start; }
+.landing-section__title { position:sticky; top:110px; align-self:start; container-type:inline-size; }
+/* Size the display type against the text column, including the narrow
+   left column on desktop. Keep long treatment names in one piece. */
+@supports (font-size:1cqi) {
+  .landing-section__title h2 { font-size:clamp(1.9rem,min(4.6vw,12cqi),4rem); }
+}
 .landing-section__index { display:block; color:var(--beix-deep); font-size:.76rem; letter-spacing:.14em; }
 .landing-section__contact { margin-top:2rem; padding-top:1.5rem; border-top:1px solid rgba(24,24,24,.15); }
 .landing-section__contact > p { color:var(--ink); font-weight:500; }
@@ -159,6 +166,8 @@
 @media (max-width:560px) {
   .landing-nav__links a:not(.landing-nav__lang) { display:none; }
   .landing-hero { min-height:560px; }
+  .landing-intro .landing-prose > h2,
+  .landing-section__title h2 { font-size:clamp(1.9rem,9.3vw,2.2rem); }
   .landing-hero__actions .btn { width:100%; justify-content:center; }
   .landing-section__actions .btn { width:100%; justify-content:center; }
 }

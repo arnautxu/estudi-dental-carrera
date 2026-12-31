@@ -55,4 +55,21 @@ for (const [key, page] of Object.entries(pages).filter(([, page]) => page.locati
       ? 'Horari: dilluns a dimecres 9–19 h; dijous i divendres 9–17 h. Dissabtes i diumenges, tancat.'
       : 'Horario: lunes a miércoles 9–19 h; jueves y viernes 9–17 h. Sábados y domingos, cerrado.'));
   });
+
+  test(`${key}: the first visit keeps three steps and separate links to the guide and appointment`, () => {
+    let html;
+    landing({ query: { key } }, { setHeader() {}, status(code) { assert.equal(code, 200); return this; }, send(value) { html = value; } });
+    const section = html.match(/<section id="primera-visita"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(section);
+    assert.doesNotMatch(section, /\bundefined\b/);
+    const steps = section.match(/<ol class="lleida-steps">([\s\S]*?)<\/ol>/)?.[1];
+    assert.ok(steps);
+    assert.equal((steps.match(/<li>/g) || []).length, 3);
+    assert.equal((steps.match(/<h3>[^<]+<\/h3>/g) || []).length, 3);
+    const guide = page.lang === 'es' ? '/es/guias/' : '/guies/';
+    const contact = page.lang === 'es' ? '/es/sedes.html#contacto-carrera' : '/seus.html#contacte-carrera';
+    assert.ok(section.includes(`href="${guide}primera-visita-dentista-lleida.html"`));
+    assert.ok(section.includes(`href="${contact}"`));
+    assert.doesNotMatch(steps, /primera-visita-dentista-lleida/);
+  });
 }

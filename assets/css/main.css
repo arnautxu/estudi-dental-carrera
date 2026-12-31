@@ -2732,8 +2732,8 @@ h2.em-lit em { text-decoration-color:color-mix(in srgb, currentColor 32%, transp
   gap: 0.5rem;
   align-items: center;
 }
-.cookie-banner__actions .cc-btn { flex: 0 0 auto; }
-.cookie-banner__actions .cc-btn--primary { margin-left: auto; }
+.cookie-banner__actions .cc-btn { flex: 1 1 0; min-height:44px; }
+.cookie-banner__actions .cc-btn--link { flex: 0 0 auto; }
 
 .cc-btn {
   display: inline-flex;
@@ -3008,9 +3008,9 @@ body.cookie-modal-open { overflow: hidden; }
 }
 @media (max-width: 560px) {
   .cookie-banner { left: 12px; right: 12px; padding: 1.15rem 1.2rem 1.1rem; max-width: none; }
-  .cookie-banner__actions { gap: 0.4rem; }
-  .cookie-banner__actions .cc-btn { flex: 1 1 auto; padding: 0.7rem 0.8rem; font-size: 0.8rem; }
-  .cookie-banner__actions .cc-btn--primary { margin-left: 0; flex-basis: 100%; order: -1; }
+  .cookie-banner__actions { gap: 0.25rem 0.5rem; }
+  .cookie-banner__actions .cc-btn { padding: 0.65rem 0.3rem; font-size: 0.86rem; }
+  .cookie-banner__actions .cc-btn--link { flex-basis: 100%; }
   .cookie-modal__panel { padding: 1.4rem 1.1rem 1.2rem; }
   .cookie-modal__title { font-size: 1.4rem; }
   .cookie-modal__actions { justify-content: stretch; }

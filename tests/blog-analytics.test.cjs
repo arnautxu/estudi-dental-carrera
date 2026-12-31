@@ -58,7 +58,7 @@ test('blog GA4 denies storage first and restores analytics only for a saved bool
     const updates = queue.filter(args => args[0] === 'consent' && args[1] === 'update');
     assert.deepEqual(updates, saved === '{"analytics":true}' ? [['consent', 'update', { analytics_storage: 'granted' }]] : []);
     assert.deepEqual(queue.at(-1), ['config', configuredId, {
-      allow_google_signals: false, allow_ad_personalization_signals: false
+      send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false
     }]);
   }
 });
