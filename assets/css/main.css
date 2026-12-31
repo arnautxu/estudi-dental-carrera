@@ -782,6 +782,9 @@ section[id], .team-card[id] { scroll-margin-top: 96px; }
       image-set(url('../img/serveis/ortodoncia-model.webp') type('image/webp'), url('../img/serveis/ortodoncia-model.jpg') type('image/jpeg'));
   }
 
+  /* Wait until each card is revealed, with a direct path for keyboard focus. */
+  .service-card--photo:not(.visible):not(:hover):not(:focus-within)::after { background-image:none; }
+
   /* Text lifts to white over the scrim. The photo fade (320ms) leads and
      the colour flips follow at 240ms + 60ms delay, so the copy never sits
      light-on-light mid-transition. */
@@ -875,20 +878,19 @@ section[id], .team-card[id] { scroll-margin-top: 96px; }
   color:var(--white);
   padding:clamp(36px,4vw,60px);
   gap:1.2rem; overflow:hidden;
-  /* Real ATM/diagnosis photo behind a strong warm scrim — a photographic
-     feature tile. Gradient layer stacks above the image (first = top).
-     Densities are set by measurement, not taste: the tile crop puts a
-     bright surgical cap directly under the body copy, and at the previous
-     0.9/0.66/0.5 that copy measured 3.98:1 — under AA. These values put
-     it at 5.8:1 while the face stays legible through the scrim. */
   background-color:var(--ink);
-  background-image:
-    linear-gradient(145deg, oklch(16% 0.02 55 / 0.94) 0%, oklch(18% 0.02 55 / 0.78) 46%, oklch(22% 0.03 55 / 0.58) 100%),
-    url('../img/home/atm-tile.webp');
-  background-image:
-    linear-gradient(145deg, oklch(16% 0.02 55 / 0.94) 0%, oklch(18% 0.02 55 / 0.78) 46%, oklch(22% 0.03 55 / 0.58) 100%),
-    image-set(url('../img/home/atm-tile.webp') type('image/webp'), url('../img/home/atm-tile.jpg') type('image/jpeg'));
-  background-size:cover; background-position:center;
+}
+/* Native lazy loading keeps the three decorative photographs off the critical
+   path. Their boxes stay out of flow, preserving the existing crops. */
+.service-card__backdrop {
+  position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
+.service-card__backdrop img, .location-card__bg img {
+  width:100%; height:100%; object-fit:cover;
+}
+.service-card__backdrop::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(145deg, oklch(16% 0.02 55 / 0.94) 0%, oklch(18% 0.02 55 / 0.78) 46%, oklch(22% 0.03 55 / 0.58) 100%);
 }
 .service-card--featured::before {
   background:rgba(242,230,214,.22);
@@ -1035,23 +1037,13 @@ section[id], .team-card[id] { scroll-margin-top: 96px; }
    contrast burden for the white text instead of the photo filter. */
 .location-card__bg--carrera {
   background-color:var(--ink);
-  /* A different room than the hero on purpose: the entrance hall now
-     leads the hero above, so this card shows the Lleida waiting room
-     instead of repeating the same photograph lower on the same page. */
-  background-image:url('../img/lleida-sala-espera.webp');
-  background-image:image-set(url('../img/lleida-sala-espera.webp') type('image/webp'), url('../img/lleida-sala-espera.jpg') type('image/jpeg'));
-  background-size:cover;
-  background-position:center 35%;
   /* Real photo, naturally warm-graded — only a light touch to sit the
      hue near the beix system, no more heavy correction needed. */
   filter:saturate(0.94) brightness(0.86) contrast(1.02);
 }
+.location-card__bg--carrera img { object-position:center 35%; }
 .location-card__bg--tremp {
   background-color:var(--ink);
-  background-image:url('../img/tremp-exterior.webp');
-  background-image:image-set(url('../img/tremp-exterior.webp') type('image/webp'), url('../img/tremp-exterior.jpg') type('image/jpeg'));
-  background-size:cover;
-  background-position:center 50%;
   /* New storefront shot already carries its own warm grade — same light
      touch as --carrera instead of the old heavy sepia correction. */
   filter:saturate(0.94) brightness(0.88) contrast(1.02);
