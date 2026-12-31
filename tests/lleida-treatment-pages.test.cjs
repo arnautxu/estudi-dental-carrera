@@ -94,7 +94,17 @@ for (const lang of ['ca', 'es']) {
   });
 }
 
-test('Tremp profile links and legacy contact paths keep the right clinic and language', () => {
+test('both homepages link directly to the two clinics in the current language', () => {
+  for (const prefix of ['', 'es/']) {
+    const hero = source(prefix + 'index.html').match(/<p class="hero__subtitle reveal">(.*?)<\/p>/)[1];
+    const links = [...hero.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, href, city]) =>
+      [city, new URL(href, origin + prefix).href]);
+    assert.deepEqual(links, [['Lleida', origin + prefix + 'clinica-dental-lleida.html'],
+      ['Tremp', origin + prefix + 'dentista-tremp.html']]);
+  }
+});
+
+test('Tremp domains open the shared home but legacy contacts keep their clinic and language', () => {
   for (const host of ['estudidentaltremp.com', 'www.estudidentaltremp.com']) {
     const rules = redirects.filter(rule => rule.has?.some(h => h.type === 'host' && h.value === host));
     for (const url of ['/', '/index.html', '/es', '/es/', '/es/index.html', '/contacte', '/es/contacte']) {
@@ -102,7 +112,7 @@ test('Tremp profile links and legacy contact paths keep the right clinic and lan
       const rule = rules.find(r => r.source === url || r.source === '/(.*)' || (es && r.source === '/es/(.*)'));
       const destination = url.endsWith('/contacte')
         ? es ? 'es/sedes.html#contacto-tremp' : 'seus.html#contacte-tremp'
-        : (es ? 'es/' : '') + 'dentista-tremp.html';
+        : es ? 'es/' : '';
       assert.equal(rule.destination, origin + destination, host + url);
       assert.equal(rule.permanent, true);
     }
