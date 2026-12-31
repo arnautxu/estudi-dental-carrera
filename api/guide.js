@@ -51,8 +51,12 @@ function document(page, main, graph) {
         gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
       }
     } catch (_) {}
+    if (window.location && window.location.hostname !== 'www.estudidentalcarrera.com') {
+      window['ga-disable-' + window.GA4_ID] = true;
+    }
     gtag('js', new Date());
     gtag('config', window.GA4_ID, {
+      send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
@@ -75,8 +79,8 @@ function document(page, main, graph) {
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet" />
   <link rel="preload" href="/assets/fonts/N27-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/css/main.min.css?v=20260916-blog" />
-  <link rel="stylesheet" href="/assets/css/guides.min.css?v=20260922-photography" />
+  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261231-consent" />
+  <link rel="stylesheet" href="/assets/css/guides.min.css?v=20261231-urgency" />
   <link rel="stylesheet" href="/assets/css/blog.min.css?v=2" />
   ${page.type === 'index' ? `<link rel="preload" as="image" href="/${page.image}" />` : ''}
   <link rel="icon" type="image/svg+xml" href="/assets/img/logos/favicon.svg" />
@@ -86,7 +90,7 @@ function document(page, main, graph) {
 ${renderHeader(page.lang, page.alternatePath, { active: 'blog', hero: true })}
 <main id="main">${main}</main>
 ${renderFooter(page.lang)}
-<script src="/assets/js/main.min.js?v=20261105-umami-cloud"></script>
+<script src="/assets/js/main.min.js?v=20261231-pageview"></script>
 ${page.type === 'index' ? '<script src="/assets/js/blog.min.js?v=1" defer></script>' : ''}
 </body></html>`;
 }
@@ -132,13 +136,22 @@ function renderIndex(lang) {
   }]);
 }
 
+function renderUrgency(guide) {
+  if (!guide.urgentCare) return '';
+  const { warning, link } = guide.urgentCare;
+  return `<div class="guide-urgent"><div class="container">
+    <p><strong>${escapeHtml(warning)}</strong></p>
+    <a class="guide-text-link" href="#lleida">${escapeHtml(link)} <span aria-hidden="true">↓</span></a>
+  </div></div>`;
+}
+
 function renderGuide(guide) {
   const l = labels(guide.lang);
   const sectionLinks = guide.sections.map(section => `<li><a href="#${escapeHtml(section.id)}">${escapeHtml(section.title)}</a></li>`).join('');
   const sections = guide.sections.map(section => `<section id="${escapeHtml(section.id)}" class="guide-section"><h2>${escapeHtml(section.title)}</h2>${section.paragraphs.map(text => `<p>${text}</p>`).join('')}${section.items?.length ? `<ul>${section.items.map(item => `<li>${item}</li>`).join('')}</ul>` : ''}${renderPhotography(section.photography)}</section>`).join('');
   const faqs = guide.faqs?.length ? `<section id="preguntes" class="guide-section guide-faq"><h2>${l.es ? 'Otras preguntas habituales' : 'Altres preguntes habituals'}</h2>${guide.faqs.map(faq => `<details><summary>${escapeHtml(faq.q)}</summary><p>${faq.a}</p></details>`).join('')}</section>` : '';
   const toc = `<aside class="guide-toc"><nav aria-label="${l.es ? 'En esta guía' : 'En aquesta guia'}"><h2>${l.es ? 'En esta guía' : 'En aquesta guia'}</h2><ul>${sectionLinks}</ul></nav><div class="guide-toc__service"><p>${l.es ? 'El tratamiento en Carrera' : 'El tractament a Carrera'}</p><a href="${guide.relatedService.href}" data-track="blog_service_click" data-track-label="${escapeHtml(guide.key)}">${escapeHtml(guide.relatedService.label)} ${arrow}</a></div></aside>`;
-  const main = `<article>${pageHeading(guide.lang, guide.h1)}<div class="container guide-layout">${toc}<div class="guide-article"><p class="guide-lead">${escapeHtml(guide.lead)}</p>
+  const main = `<article>${pageHeading(guide.lang, guide.h1)}${renderUrgency(guide)}<div class="container guide-layout">${toc}<div class="guide-article"><p class="guide-lead">${escapeHtml(guide.lead)}</p>
     ${renderPhotography(guide.photography)}
     <section id="en-resum" class="guide-summary"><h2>${l.es ? 'Lo esencial, antes de empezar' : 'L’essencial, abans de començar'}</h2><ul>${guide.summary.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>
     ${sections}${faqs}

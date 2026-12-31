@@ -3,10 +3,11 @@
 module.exports = [
   {
     slugs: ['mal-queixal-urgencia', 'dolor-muelas-urgencia'], category: 'consulta',
+    urgentCare: ['Com demanar atenció a Lleida', 'Cómo pedir atención en Lleida'],
     services: ['/clinica-dental-lleida.html#urgencies-dentals', '/es/clinica-dental-lleida.html#urgencias-dentales'],
     image: 'assets/img/serveis/estetica-llum.webp',
     sources: [
-      ['https://www.nhs.uk/conditions/toothache/', 'NHS: mal de queixal, cures i quan consultar / dolor de muelas, cuidados y cuándo consultar'],
+      ['https://www.nhs.uk/symptoms/toothache/', 'NHS: mal de queixal, cures i quan consultar / dolor de muelas, cuidados y cuándo consultar'],
       ['https://www.nhs.uk/conditions/dental-abscess/', 'NHS: abscés dental i senyals d’urgència / absceso dental y señales de urgencia'],
       ['https://www.ada.org/resources/research/science/evidence-based-dental-research/antibiotics-for-dental-pain-and-swelling/', 'ADA: antibiòtics per al dolor i la inflor dental / antibióticos para el dolor y la hinchazón dental'],
       ['https://canalsalut.gencat.cat/ca/contacte/', 'Canal Salut: 061 Salut Respon i 112 / 061 Salut Respon y 112'],
@@ -38,7 +39,7 @@ module.exports = [
           'No prenguis antibiòtics que tinguis a casa d’un altre tractament. En molts mal de queixal no són necessaris i, quan cal, s’han de receptar segons el cas. Tampoc punxis ni premis una inflor de la geniva, ni hi apliquis calor.',
           'Evita posar comprimits directament sobre la geniva o la dent: poden irritar el teixit. No ajornis la visita perquè el dolor ha baixat amb un analgèsic. Si hi ha infecció, pot continuar avançant encara que no faci mal.'],
         ['lleida', 'Com demanar atenció a la clínica de Lleida',
-          'Si tens dolor intens, inflor o has rebut un cop en una dent, truca al 973 268 826. Explica què ha passat i des de quan. Et confirmarem la prioritat i la disponibilitat abans que et desplacis.',
+          'Si tens dolor intens, inflor o has rebut un cop en una dent, truca al <a href="tel:+34973268826">973 26 88 26</a>. Explica què ha passat i des de quan. Et confirmarem la prioritat i la disponibilitat abans que et desplacis.',
           'A la visita es mira la dent i les zones del voltant i, si cal, es fan proves. Després t’expliquem què hem vist, quines opcions tens i si cal fer res més aviat. Si el dolor no és urgent, pots demanar una primera visita per valorar-ho amb calma.'],
       ],
       faqs: [
@@ -75,7 +76,7 @@ module.exports = [
           'No tomes antibióticos que tengas en casa de otro tratamiento. En muchos dolores de muelas no son necesarios y, cuando hacen falta, deben recetarse según el caso. Tampoco pinches ni aprietes una hinchazón de la encía, ni apliques calor.',
           'Evita poner comprimidos directamente sobre la encía o el diente: pueden irritar el tejido. No aplaces la visita porque el dolor ha bajado con un analgésico. Si hay una infección, puede seguir avanzando aunque no duela.'],
         ['lleida', 'Cómo pedir atención en la clínica de Lleida',
-          'Si tienes dolor intenso, hinchazón o te has dado un golpe en un diente, llama al 973 268 826. Explica qué ha pasado y desde cuándo. Te confirmaremos la prioridad y la disponibilidad antes de que te desplaces.',
+          'Si tienes dolor intenso, hinchazón o te has dado un golpe en un diente, llama al <a href="tel:+34973268826">973 26 88 26</a>. Explica qué ha pasado y desde cuándo. Te confirmaremos la prioridad y la disponibilidad antes de que te desplaces.',
           'En la visita se mira el diente y las zonas de alrededor y, si hace falta, se hacen pruebas. Después te explicamos qué hemos visto, qué opciones tienes y si hay que hacer algo pronto. Si el dolor no es urgente, puedes pedir una primera visita para valorarlo con calma.'],
       ],
       faqs: [

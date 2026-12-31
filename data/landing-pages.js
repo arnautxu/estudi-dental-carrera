@@ -1222,4 +1222,5 @@ require('./seo-priorities').applyServicePriorities(pages);
 require('./seo-gsc-2026-11').applyGscNovember(pages);
 require('./seo-gsc-2026-11').applyGscNovember15(pages);
 require('./seo-gsc-2026-12').applyGscDecember(pages);
+require('./lleida-treatment-pages').applyTreatments(pages);
 module.exports = { pages };

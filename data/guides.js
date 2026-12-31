@@ -588,5 +588,6 @@ require('./guide-photography').enrichGuides(guides);
 require('./lleida-contextual-links').linkSupportingGuides(guides);
 require('./seo-priorities').linkWeakGuides(guides, require('./landing-pages').pages);
 require('./seo-gsc-2026-12').applyGuideAnchors(guides);
+require('./lleida-treatment-pages').linkGuides(guides);
 
 module.exports = { guides };

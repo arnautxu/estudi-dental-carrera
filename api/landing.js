@@ -162,8 +162,12 @@ function render(page) {
         gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted' });
       }
     } catch (_) {}
+    if (window.location && window.location.hostname !== 'www.estudidentalcarrera.com') {
+      window['ga-disable-' + window.GA4_ID] = true;
+    }
     gtag('js', new Date());
     gtag('config', window.GA4_ID, {
+      send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
@@ -189,8 +193,8 @@ function render(page) {
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;display=optional" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;display=optional" rel="stylesheet" /></noscript>
   <link rel="preload" href="/assets/fonts/N27-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/css/main.min.css?v=20260916-blog" />
-  <link rel="stylesheet" href="/assets/css/landing.min.css?v=20261007-prioritats" />
+  <link rel="stylesheet" href="/assets/css/main.min.css?v=20261231-consent" />
+  <link rel="stylesheet" href="/assets/css/landing.min.css?v=20261231-mobile" />
   ${isLleida ? '<link rel="stylesheet" href="/assets/css/lleida.min.css?v=20260916-home1" />' : ''}
   <link rel="icon" type="image/svg+xml" href="/assets/img/logos/favicon.svg" />
   <script type="application/ld+json">${jsonLd(page)}</script>
@@ -227,7 +231,7 @@ ${renderHeader(page.lang, page.alternatePath, { active: isService ? 'services' :
     <section class="landing-cta"><div class="container landing-cta__inner"><div><h2>${page.ctaTitle}</h2><p>${page.ctaText}</p></div><div class="landing-cta__actions"><a href="${contact}" class="btn btn--primary btn--lg" data-track="appointment_cta_click" data-track-label="landing-footer">${isService ? primaryCtaLabel : (isEs ? 'Pedir visita' : 'Demanar visita')}</a>${alternateClinicLink}</div></div></section>
   </main>`}
 ${renderFooter(page.lang)}
-  <script src="/assets/js/main.min.js?v=20261105-umami-cloud"></script>
+  <script src="/assets/js/main.min.js?v=20261231-pageview"></script>
 </body>
 </html>`;
 }

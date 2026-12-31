@@ -24,6 +24,10 @@ for (const topic of topics) {
       topic: copy.topic, image: topic.image || 'assets/img/serveis/implants-planificacio.webp',
       imageAlt: copy.imageAlt, imageWidth: 1280, imageHeight: 1600,
       summary: copy.summary,
+      urgentCare: topic.urgentCare ? {
+        warning: copy.summary.find(line => line.includes('112')),
+        link: topic.urgentCare[index]
+      } : null,
       sections: copy.sections.map(([id, title, ...paragraphs]) => ({ id, title, paragraphs })),
       faqs: copy.faqs.map(([q, a]) => ({ q, a })),
       sources: topic.sources.map(([href, label]) => ({ href, label })),
