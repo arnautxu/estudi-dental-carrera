@@ -192,6 +192,8 @@ function render(page) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;display=optional" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;display=optional" rel="stylesheet" /></noscript>
+  ${isLleida ? `<link rel="preload" href="/assets/img/home/hero-mobile.webp" as="image" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />
+  <link rel="preload" href="/assets/img/home/hero.webp" as="image" type="image/webp" media="(min-width: 769px)" fetchpriority="high" />` : ''}
   <link rel="preload" href="/assets/fonts/N27-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/main.min.css?v=20261231-consent" />
   <link rel="stylesheet" href="/assets/css/landing.min.css?v=20261231-mobile" />
