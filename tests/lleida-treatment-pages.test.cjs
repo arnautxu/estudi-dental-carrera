@@ -104,7 +104,7 @@ test('both homepages link directly to the two clinics in the current language', 
   }
 });
 
-test('Tremp domains open the shared home but legacy contacts keep their clinic and language', () => {
+test('estudidentaltremp.com opens the clinic directly while preserving language and contact links', () => {
   for (const host of ['estudidentaltremp.com', 'www.estudidentaltremp.com']) {
     const rules = redirects.filter(rule => rule.has?.some(h => h.type === 'host' && h.value === host));
     for (const url of ['/', '/index.html', '/es', '/es/', '/es/index.html', '/contacte', '/es/contacte']) {
@@ -112,9 +112,19 @@ test('Tremp domains open the shared home but legacy contacts keep their clinic a
       const rule = rules.find(r => r.source === url || r.source === '/(.*)' || (es && r.source === '/es/(.*)'));
       const destination = url.endsWith('/contacte')
         ? es ? 'es/sedes.html#contacto-tremp' : 'seus.html#contacte-tremp'
-        : es ? 'es/' : '';
+        : (es ? 'es/' : '') + 'dentista-tremp.html';
       assert.equal(rule.destination, origin + destination, host + url);
       assert.equal(rule.permanent, true);
     }
+  }
+});
+
+test('the direct clinic redirect does not change the separate dentaltremp domains', () => {
+  for (const host of ['dentaltremp.com', 'www.dentaltremp.com', 'dentaltremp.cat', 'www.dentaltremp.cat']) {
+    const rules = redirects.filter(rule => rule.has?.some(h => h.type === 'host' && h.value === host));
+    const home = rules.find(r => ['/', '/(.*)'].includes(r.source));
+    const spanish = rules.find(r => ['/es/', '/es/(.*)', '/(.*)'].includes(r.source));
+    assert.equal(home.destination, origin, host);
+    assert.equal(spanish.destination, origin + 'es/', host);
   }
 });
