@@ -915,7 +915,7 @@ pages['ca-lleida'] = locationPage('ca', {
       items: [
         '<a href="/equip.html#joan-carrera-carrillo">Dr. Joan Carrera Carrillo</a>: implantologia i cirurgia oral.',
         '<a href="/equip.html#albert-vim">Dr. Albert Vim</a>: periodòncia i rehabilitació oral.',
-        '<a href="/equip.html#isabel-sierra">Dra. Isabel Sierra</a>: endodòncia, pròtesis i rehabilitació oral mínimament invasiva.',
+        '<a href="/equip.html#isabel-sierra">Dra. Isabel Sierra</a>: ortodòncia, endodòncia, pròtesis i rehabilitació oral mínimament invasiva.',
         '<a href="/equip.html#carme-roure">Dra. Carme Roure Miquel</a>: ortodòncia, disfunció craniomandibular i bruxisme.',
       ],
     },
@@ -1009,7 +1009,7 @@ pages['es-lleida'] = locationPage('es', {
       items: [
         '<a href="/es/equipo.html#joan-carrera-carrillo">Dr. Joan Carrera Carrillo</a>: implantología y cirugía oral.',
         '<a href="/es/equipo.html#albert-vim">Dr. Albert Vim</a>: periodoncia y rehabilitación oral.',
-        '<a href="/es/equipo.html#isabel-sierra">Dra. Isabel Sierra</a>: endodoncia, prótesis y rehabilitación oral mínimamente invasiva.',
+        '<a href="/es/equipo.html#isabel-sierra">Dra. Isabel Sierra</a>: ortodoncia, endodoncia, prótesis y rehabilitación oral mínimamente invasiva.',
         '<a href="/es/equipo.html#carme-roure">Dra. Carme Roure Miquel</a>: ortodoncia, disfunción craneomandibular y bruxismo.',
       ],
     },
